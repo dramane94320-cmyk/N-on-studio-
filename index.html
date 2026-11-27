@@ -30,7 +30,7 @@
 :root{
   --nuit:#0f0e11;--nuit2:#151318;--creme:#f3ede3;--creme2:#e9e1d4;
   --encre:#16141a;--texte:#3a353f;--doux:#655e6b;--trait:#d9d0c1;
-  --clair:#f3ede3;--clair-doux:#aca4ae;--clair-trait:rgba(243,237,227,.14);
+  --clair:#f3ede3;--clair-doux:#aca4ae;--clair-trait:#2f2d2e;
   --accent:#b8325f;
   --tube:#fff5ea;--halo:255,150,190;
   --cta:#b8325f;--cta-hover:#9e2a51;
@@ -66,8 +66,8 @@ section{padding:clamp(72px,11vw,136px) 0}
 .btn-cta[disabled]{opacity:.6;cursor:wait}
 .btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
 .btn-sm svg{width:18px;height:18px}
-.btn-ligne{color:var(--clair);box-shadow:inset 0 0 0 1px rgba(243,237,227,.35)}
-.btn-ligne:hover{background:rgba(243,237,227,.08)}
+.btn-ligne{color:var(--clair);box-shadow:inset 0 0 0 1px #5f5c5b}
+.btn-ligne:hover{background:#212022}
 
 /* L'enseigne : un cadre et deux lettres en tube blanc chaud */
 .signe{display:inline-flex;align-items:center;justify-content:center;font:400 1em/1 "Tilt Neon",sans-serif;color:var(--tube);
@@ -90,7 +90,7 @@ section{padding:clamp(72px,11vw,136px) 0}
 .hero{padding:0 0 clamp(72px,10vw,128px);text-align:center}
 .accroche{position:relative;display:inline-block;font-size:clamp(3.4rem,13vw,6rem);margin:0 auto clamp(36px,5vw,56px);padding-top:clamp(56px,9vw,96px)}
 /* les deux câbles qui tiennent l'enseigne */
-.accroche::before,.accroche::after{content:"";position:absolute;top:0;width:1px;height:clamp(56px,9vw,96px);background:rgba(243,237,227,.28)}
+.accroche::before,.accroche::after{content:"";position:absolute;top:0;width:1px;height:clamp(56px,9vw,96px);background:#4f4c4c}
 .accroche::before{left:22%}.accroche::after{right:22%}
 .accroche .signe{animation:allume 1.6s steps(1) .2s both}
 @keyframes allume{0%{opacity:.08;box-shadow:none;text-shadow:none}12%{opacity:1}17%{opacity:.15}27%{opacity:1}32%{opacity:.4}42%,100%{opacity:1}}
@@ -100,7 +100,7 @@ section{padding:clamp(72px,11vw,136px) 0}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
 .precision{margin:16px auto 0;font-size:.92rem;color:var(--clair-doux)}
 .metiers-ligne{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:clamp(56px,8vw,88px) auto 0;padding-top:28px;border-top:1px solid var(--clair-trait);max-width:860px;font:400 clamp(1.25rem,3vw,1.6rem)/1.3 var(--serif);color:var(--clair-doux)}
-.metiers-ligne li+li::before{content:"·";margin:0 .6em;color:rgba(243,237,227,.3)}
+.metiers-ligne li+li::before{content:"·";margin:0 .6em;color:#535150}
 @media (max-width:599px){.metiers-ligne{gap:4px 20px}.metiers-ligne li+li::before{content:none}}
 
 /* Réalisation : le Saphir */
@@ -143,18 +143,19 @@ section{padding:clamp(72px,11vw,136px) 0}
 
 /* Étapes */
 .etapes{list-style:none;counter-reset:e;margin-top:clamp(40px,6vw,64px);display:grid}
-.etapes li{counter-increment:e;padding:24px 0;border-top:1px solid var(--clair-trait);display:grid;grid-template-columns:56px 1fr;gap:0 16px}
-.etapes li::before{content:counter(e);grid-row:span 2;font:400 3.2rem/.9 var(--serif);color:var(--tube)}
-.etapes h3{font-size:1.08rem;font-weight:600;color:var(--clair);margin-bottom:4px}
-.etapes p{color:var(--clair-doux);font-size:.98rem}
+.etapes li{counter-increment:e;padding:24px 0;border-top:1px solid var(--trait);display:grid;grid-template-columns:56px 1fr;gap:0 16px}
+.etapes li::before{content:counter(e);grid-row:span 2;font:400 3.2rem/.9 var(--serif);color:var(--accent)}
+.etapes h3{font-size:1.08rem;font-weight:600;color:var(--encre);margin-bottom:4px}
+.etapes p{color:var(--doux);font-size:.98rem}
 @media (min-width:860px){
   .etapes{grid-template-columns:repeat(4,1fr);gap:32px}
   .etapes li{display:block;padding-top:28px}
   .etapes li::before{display:block;font-size:4.4rem;margin-bottom:22px}
 }
-.delai{margin-top:36px;color:var(--clair-doux);font-size:.95rem}
+.delai{margin-top:36px;color:var(--doux);font-size:.95rem}
 
 /* Inclus + FAQ */
+#faq{background:var(--creme2)}
 .deux{display:grid;gap:clamp(56px,8vw,72px)}
 @media (min-width:960px){.deux{grid-template-columns:1fr 1fr;gap:80px}}
 .deux h2{font:400 clamp(2.1rem,5vw,3.2rem)/1.04 var(--serif);color:var(--encre);margin-bottom:24px}
@@ -178,12 +179,12 @@ section{padding:clamp(72px,11vw,136px) 0}
 .assurances{list-style:none;margin-top:32px;border-top:1px solid var(--clair-trait)}
 .assurances li{padding:14px 0;border-bottom:1px solid var(--clair-trait);color:var(--clair)}
 .assurances span{display:block;color:var(--clair-doux);font-size:.95rem}
-.form{background:rgba(243,237,227,.04);border:1px solid var(--clair-trait);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.form{background:#181719;border:1px solid var(--clair-trait);border-radius:20px;padding:clamp(20px,4vw,36px)}
 .champs{display:grid;gap:18px}
 @media (min-width:600px){.champs{grid-template-columns:1fr 1fr}.champs .large{grid-column:1/-1}}
 .champ label,.form legend{display:block;font-size:.93rem;font-weight:500;color:var(--clair);margin-bottom:8px}
 .champ label i,.form legend i{font-style:normal;font-weight:400;color:var(--clair-doux)}
-.champ input,.champ textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid rgba(243,237,227,.22);background:rgba(15,14,17,.6);color:var(--clair);font:inherit;font-size:1rem}
+.champ input,.champ textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid #413f3f;background:rgba(15,14,17,.6);color:var(--clair);font:inherit;font-size:1rem}
 .champ textarea{min-height:120px;resize:vertical}
 .champ input::placeholder,.champ textarea::placeholder{color:#7d7581}
 .champ input:focus,.champ textarea:focus{outline:none;border-color:var(--tube);box-shadow:0 0 0 3px rgba(var(--halo),.25)}
@@ -191,7 +192,7 @@ section{padding:clamp(72px,11vw,136px) 0}
 .choix{display:flex;flex-wrap:wrap;gap:8px}
 .choix label{position:relative}
 .choix input{position:absolute;opacity:0;width:1px;height:1px}
-.choix span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,237,227,.25);cursor:pointer;font-size:.95rem}
+.choix span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #484646;cursor:pointer;font-size:.95rem}
 .choix input:checked+span{background:var(--clair);color:var(--encre);box-shadow:none}
 .choix input:focus-visible+span{outline:2px solid var(--tube);outline-offset:3px}
 .piege{position:absolute;left:-9999px}
@@ -224,7 +225,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
 
 <header class="top nuit">
   <div class="wrap">
-    <a class="marque" href="#" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
+    <a class="marque" href="#accueil" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#realisation">Réalisation</a>
       <a href="#metiers">Votre activité</a>
@@ -236,7 +237,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
 
 <main id="contenu">
 
-<section class="hero nuit">
+<section class="hero nuit" id="accueil">
   <div class="wrap">
     <div class="accroche" role="img" aria-label="Enseigne DD Studio"><span class="signe">DD</span></div>
     <h1>Des sites qui donnent envie de pousser la porte.</h1>
@@ -315,7 +316,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
   </div>
 </section>
 
-<section class="nuit" id="etapes">
+<section id="etapes" class="etapes-sec">
   <div class="wrap">
     <h2 class="titre">Comment se déroule un projet.</h2>
     <ol class="etapes">
@@ -400,7 +401,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
   <div class="wrap">
     <div class="haut">
       <div>
-        <a class="marque" href="#" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
+        <a class="marque" href="#accueil" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
         <p>Sites internet pour tous les commerces et professionnels : restaurants, lounges, chichas, barbiers, instituts de beauté et bien d'autres, partout en France.</p>
       </div>
       <nav aria-label="Pied de page">
