@@ -1,4 +1,4 @@
-# Néon Studio
+# DD Studio
 
 Page vitrine (un seul fichier `index.html`, sans dépendance à installer).
 
