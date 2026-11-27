@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Néon Studio — Sites internet pour restaurants, lounges et commerces</title>
+<meta name="description" content="Néon Studio crée le site de votre restaurant, lounge, barbier ou institut en 7 jours : beau sur téléphone, carte et photos, bouton d'appel, visible sur Google. Partout en France, devis gratuit sur WhatsApp.">
+<meta property="og:title" content="Néon Studio — Le site de votre commerce en 7 jours">
+<meta property="og:description" content="Restaurants, lounges, barbiers, instituts. Devis gratuit sur WhatsApp.">
+<meta name="theme-color" content="#0c0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0c0a12;--nuit2:#15121d;--rose:#ff4fa3;--cyan:#5ee7ff;--blanc:#f6f1ea;--gris:#a29cae;--trait:rgba(246,241,234,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--blanc);font:400 17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h2{font:700 clamp(1.9rem,6vw,2.8rem)/1.1 Manrope,sans-serif;letter-spacing:-.02em;margin-bottom:18px}
+.lead{color:var(--gris);max-width:560px}
+section{padding:clamp(70px,11vw,120px) 0}
+
+/* Barre */
+.top{position:sticky;top:0;z-index:10;background:rgba(12,10,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.marque{font:400 1.45rem/1 "Tilt Neon",sans-serif;text-decoration:none;color:var(--blanc)}
+.marque b{font-weight:400;color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blanc);color:var(--nuit);font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.9rem}
+.btn-wa{background:#25d366;color:#08210f}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* Hero : l'enseigne */
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:60px 0 70px}
+.enseigne{font:400 clamp(4.2rem,20vw,11rem)/.9 "Tilt Neon",sans-serif;letter-spacing:-.01em;margin-bottom:34px}
+.enseigne .n1{display:block;color:#ffe6f3;text-shadow:0 0 6px #ff9fcd,0 0 18px var(--rose),0 0 42px var(--rose),0 0 90px rgba(255,79,163,.55)}
+.enseigne .n2{display:block;color:#e8fbff;text-shadow:0 0 6px #b8f5ff,0 0 18px var(--cyan),0 0 42px var(--cyan),0 0 90px rgba(94,231,255,.45);padding-left:.55em}
+.allume .n1{animation:allume 1.6s steps(1) .2s both}
+.allume .n2{animation:allume 1.6s steps(1) .7s both}
+@keyframes allume{0%{opacity:.08;text-shadow:none}12%{opacity:1}16%{opacity:.15}24%{opacity:1}30%{opacity:.4}38%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.allume .n1,.allume .n2{animation:none}}
+.hero p.accroche{font-size:clamp(1.25rem,3.6vw,1.6rem);line-height:1.35;font-weight:500;max-width:620px;margin-bottom:14px}
+.hero p.sous{color:var(--gris);max-width:560px;margin-bottom:32px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lien{color:var(--gris);text-decoration:underline;text-underline-offset:4px;padding:12px 6px}
+.lien:hover{color:var(--blanc)}
+
+/* Réalisation */
+.real{display:grid;gap:48px;align-items:center}
+@media (min-width:860px){.real{grid-template-columns:1fr 330px}}
+.real ul{list-style:none;margin:26px 0 30px;border-top:1px solid var(--trait)}
+.real li{padding:13px 0;border-bottom:1px solid var(--trait);display:flex;gap:14px}
+.real li span{color:var(--rose);flex:none}
+.tel{justify-self:center;width:300px;max-width:82vw;aspect-ratio:9/19;border-radius:44px;padding:12px;background:#1d1a26;box-shadow:0 0 0 1px #2d2938,0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(94,231,255,.12)}
+.tel-ecran{width:100%;height:100%;border-radius:33px;overflow:hidden;background:#070d1c;position:relative}
+.tel iframe{position:absolute;top:0;left:0;width:375px;height:794px;border:0;transform-origin:0 0}
+.legende{font-size:.85rem;color:var(--gris);text-align:center;margin-top:14px}
+
+/* Inclus */
+.inclus{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--trait)}
+@media (min-width:760px){.inclus{grid-template-columns:1fr 1fr;column-gap:60px}}
+.inclus div{padding:22px 0;border-bottom:1px solid var(--trait)}
+.inclus h3{font-size:1.08rem;margin-bottom:4px}
+.inclus p{color:var(--gris);font-size:.96rem}
+
+/* Étapes */
+.etapes{list-style:none;counter-reset:e;margin-top:40px;display:grid;gap:14px}
+@media (min-width:760px){.etapes{grid-template-columns:repeat(4,1fr)}}
+.etapes li{counter-increment:e;padding:24px 22px;background:var(--nuit2);border-radius:18px}
+.etapes li::before{content:counter(e);display:block;font:400 2.4rem/1 "Tilt Neon",sans-serif;color:var(--cyan);text-shadow:0 0 14px rgba(94,231,255,.6);margin-bottom:14px}
+.etapes h3{font-size:1.05rem;margin-bottom:4px}
+.etapes p{color:var(--gris);font-size:.94rem}
+
+/* Prix + contact */
+.final{text-align:center}
+.final .lead{margin:0 auto 30px}
+.final .btn{min-height:56px;padding:0 30px;font-size:1.05rem}
+.note{margin-top:16px;color:var(--gris);font-size:.9rem}
+footer{border-top:1px solid var(--trait);padding:30px 0 110px;color:var(--gris);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Bouton WhatsApp fixe sur mobile */
+.wa-fixe{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (min-width:760px){.wa-fixe{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">Néon <b>Studio</b></a>
+    <a class="btn btn-sm btn-wa" data-wa href="#contact">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="enseigne allume" aria-label="Néon Studio"><span class="n1">Néon</span><span class="n2">Studio</span></h1>
+    <p class="accroche">Le site de votre commerce, en ligne en 7 jours.</p>
+    <p class="sous">Restaurants, lounges, barbiers, instituts. Un site beau sur téléphone, qui montre votre carte, vos photos et votre adresse, et que vous n'avez jamais à gérer.</p>
+    <div class="actions">
+      <a class="btn btn-wa" data-wa href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.2-4.6c-.4-.6-1-1.6-1-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .8-.2 1.5Z"/></svg>Demander un devis</a>
+      <a class="lien" href="#realisation">Voir un site réalisé</a>
+    </div>
+  </div>
+</section>
+
+<section id="realisation">
+  <div class="wrap real">
+    <div>
+      <h2>Le Saphir, Paris 13</h2>
+      <p class="lead">Restaurant et lounge chicha, rue de Patay. Il leur fallait un site qui donne envie de venir le soir, avec toute la carte sous les yeux.</p>
+      <ul>
+        <li><span>✦</span>La carte complète : 49 plats et boissons, avec photos et prix</li>
+        <li><span>✦</span>Les formules et les soirées de la semaine, mises en avant</li>
+        <li><span>✦</span>Un bloc « Ce soir au Saphir » qui change tout seul selon le jour</li>
+        <li><span>✦</span>Appel, Instagram et itinéraire en un geste</li>
+      </ul>
+      <a class="btn" href="https://le-saphir-nvnp.vercel.app/" target="_blank" rel="noopener">Ouvrir le site du Saphir</a>
+    </div>
+    <div>
+      <div class="tel"><div class="tel-ecran" id="ecran"><iframe src="https://le-saphir-nvnp.vercel.app/" title="Aperçu du site du Saphir" loading="lazy" tabindex="-1"></iframe></div></div>
+      <p class="legende">Aperçu en direct, faites défiler</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tout est compris</h2>
+    <p class="lead">Vous vous occupez de vos clients. Le reste, c'est pour nous.</p>
+    <div class="inclus">
+      <div><h3>Un design à votre image</h3><p>Pas un modèle tout fait : vos couleurs, votre ambiance, vos photos.</p></div>
+      <div><h3>Votre carte ou vos prestations</h3><p>Avec photos et prix, faciles à lire sur téléphone.</p></div>
+      <div><h3>Trouvé sur Google</h3><p>Réglages pour apparaître quand on cherche un commerce comme le vôtre près de chez soi.</p></div>
+      <div><h3>Appel et itinéraire en un geste</h3><p>Le client vous appelle ou lance le GPS directement depuis le site.</p></div>
+      <div><h3>Nom de domaine et hébergement</h3><p>Une adresse à votre nom, en .fr ou .com, et un site rapide.</p></div>
+      <div><h3>Mises à jour</h3><p>Un prix change, un nouveau plat, des horaires de fête : un message suffit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <p class="lead">Tout se fait par WhatsApp. Nous travaillons avec des commerces partout en France.</p>
+    <ol class="etapes">
+      <li><h3>On s'appelle</h3><p>15 minutes pour comprendre votre commerce et ce que vous voulez.</p></li>
+      <li><h3>Vous envoyez</h3><p>Vos photos, votre carte ou vos tarifs, votre logo si vous en avez un.</p></li>
+      <li><h3>Vous validez</h3><p>Une première version en 48 h, on ajuste jusqu'à ce qu'elle vous plaise.</p></li>
+      <li><h3>C'est en ligne</h3><p>Votre site est publié à votre adresse, en 7 jours environ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>Un devis gratuit, sous 24 h</h2>
+    <p class="lead">Le prix dépend de votre commerce et de ce dont vous avez besoin. Écrivez-nous, on vous répond avec un tarif clair, sans engagement.</p>
+    <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.2-4.6c-.4-.6-1-1.6-1-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .8-.2 1.5Z"/></svg>Écrire sur WhatsApp</a>
+    <p class="note">Réponse le jour même, 7 jours sur 7.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Néon Studio · Création de sites internet</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<a class="btn btn-wa wa-fixe" data-wa href="#">Demander un devis sur WhatsApp</a>
+
+<script>
+/* Numéro WhatsApp au format international, sans + ni espaces (ex : 33612345678) */
+var WHATSAPP = "33XXXXXXXXX";
+var msg = encodeURIComponent("Bonjour, je voudrais un devis pour le site de mon commerce.");
+document.querySelectorAll('[data-wa]').forEach(function(a){
+  if (WHATSAPP.indexOf('X') === -1) { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + msg; a.target = '_blank'; a.rel = 'noopener'; }
+});
+/* Adapter l'aperçu du téléphone à sa taille */
+function ajuste(){var e=document.getElementById('ecran'),f=e&&e.querySelector('iframe');if(!f)return;var s=e.clientWidth/375;f.style.transform='scale('+s+')';f.style.height=(e.clientHeight/s)+'px'}
+addEventListener('resize',ajuste);addEventListener('load',ajuste);ajuste();
+</script>
+</body>
+</html>
