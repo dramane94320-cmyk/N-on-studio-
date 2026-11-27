@@ -33,7 +33,7 @@
   --clair:#f3ede3;--clair-doux:#aca4ae;--clair-trait:rgba(243,237,227,.14);
   --accent:#b8325f;
   --tube:#fff5ea;--halo:255,150,190;
-  --wa:#1f8f4e;--wa-hover:#197a42;
+  --cta:#b8325f;--cta-hover:#9e2a51;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,8 +61,9 @@ section{padding:clamp(72px,11vw,136px) 0}
 /* Boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 1rem/1 Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color .15s,color .15s}
 .btn svg{width:21px;height:21px;flex:none}
-.btn-wa{background:var(--wa);color:#fff}
-.btn-wa:hover{background:var(--wa-hover)}
+.btn-cta{background:var(--cta);color:#fff}
+.btn-cta:hover{background:var(--cta-hover)}
+.btn-cta[disabled]{opacity:.6;cursor:wait}
 .btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
 .btn-sm svg{width:18px;height:18px}
 .btn-ligne{color:var(--clair);box-shadow:inset 0 0 0 1px rgba(243,237,227,.35)}
@@ -168,44 +169,57 @@ section{padding:clamp(72px,11vw,136px) 0}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq details p{color:var(--doux);padding:0 0 20px}
 
-/* Contact */
-.contact{text-align:center}
-.contact .signe{font-size:clamp(3rem,10vw,4.6rem);margin-bottom:44px}
-.contact .titre{margin:0 auto;max-width:14ch;font-size:clamp(2.6rem,8vw,5.2rem)}
-.contact .chapo{margin:20px auto 0}
-.contact fieldset{border:0;margin:36px auto 30px;max-width:640px}
-.contact legend{margin:0 auto 14px;color:var(--clair-doux);font-size:.95rem}
-.choix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+/* Contact : le formulaire */
+.contact-grille{display:grid;gap:48px}
+@media (min-width:960px){.contact-grille{grid-template-columns:5fr 6fr;gap:88px;align-items:start}}
+.contact .signe{font-size:clamp(2.6rem,8vw,3.6rem);margin-bottom:40px}
+.contact .titre{max-width:12ch;font-size:clamp(2.6rem,7vw,4.6rem)}
+.assurances{list-style:none;margin-top:32px;border-top:1px solid var(--clair-trait)}
+.assurances li{padding:14px 0;border-bottom:1px solid var(--clair-trait);color:var(--clair)}
+.assurances span{display:block;color:var(--clair-doux);font-size:.95rem}
+.form{background:rgba(243,237,227,.04);border:1px solid var(--clair-trait);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.champs{display:grid;gap:18px}
+@media (min-width:600px){.champs{grid-template-columns:1fr 1fr}.champs .large{grid-column:1/-1}}
+.champ label,.form legend{display:block;font-size:.93rem;font-weight:500;color:var(--clair);margin-bottom:8px}
+.champ label i,.form legend i{font-style:normal;font-weight:400;color:var(--clair-doux)}
+.champ input,.champ textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid rgba(243,237,227,.22);background:rgba(15,14,17,.6);color:var(--clair);font:inherit;font-size:1rem}
+.champ textarea{min-height:120px;resize:vertical}
+.champ input::placeholder,.champ textarea::placeholder{color:#7d7581}
+.champ input:focus,.champ textarea:focus{outline:none;border-color:var(--tube);box-shadow:0 0 0 3px rgba(var(--halo),.25)}
+.form fieldset{border:0;margin:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
 .choix label{position:relative}
 .choix input{position:absolute;opacity:0;width:1px;height:1px}
-.choix span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,237,227,.25);cursor:pointer;font-size:.97rem}
+.choix span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,237,227,.25);cursor:pointer;font-size:.95rem}
 .choix input:checked+span{background:var(--clair);color:var(--encre);box-shadow:none}
 .choix input:focus-visible+span{outline:2px solid var(--tube);outline-offset:3px}
-.contact .btn-wa{min-height:60px;padding:0 34px;font-size:1.06rem}
-.apercu-msg{margin:18px auto 0;font-size:.92rem;color:var(--clair-doux)}
-.apercu-msg q{color:var(--clair);quotes:"«\00a0" "\00a0»"}
+.piege{position:absolute;left:-9999px}
+.form .btn-cta{width:100%;min-height:58px;margin-top:24px;font-size:1.05rem}
+.mention{margin-top:14px;font-size:.84rem;color:var(--clair-doux);max-width:none}
+.statut{margin-top:16px;font-size:.97rem}
+.statut:empty{display:none}
+.statut.ok{padding:16px 18px;border-radius:12px;background:rgba(120,200,150,.12);color:#cdeed8}
+.statut.erreur{padding:16px 18px;border-radius:12px;background:rgba(var(--halo),.12);color:#ffd5e4}
 
 footer{background:var(--nuit);color:var(--clair-doux);border-top:1px solid var(--clair-trait);padding:44px 0 120px;font-size:.92rem}
 footer .wrap{display:grid;gap:28px}
 footer .marque{margin-bottom:10px}
+footer .haut{display:grid;gap:22px}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
 footer nav a{text-decoration:none}
 footer nav a:hover{color:var(--clair)}
 footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid var(--clair-trait);font-size:.86rem}
 @media (min-width:760px){footer{padding-bottom:36px}footer .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}}
 
-/* Bouton WhatsApp fixe, sur téléphone seulement */
-.wa-fixe{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
-.wa-fixe.cache{transform:translateY(140%);opacity:0;pointer-events:none}
-@media (min-width:760px){.wa-fixe{display:none}}
+/* Bouton fixe, sur téléphone seulement */
+.cta-fixe{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
+.cta-fixe.cache{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (min-width:760px){.cta-fixe{display:none}}
 </style>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.2-4.6c-.4-.6-1-1.6-1-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .8-.2 1.5Z"/></symbol>
-</svg>
 
 <header class="top nuit">
   <div class="wrap">
@@ -215,7 +229,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
       <a href="#metiers">Votre activité</a>
       <a href="#etapes">Déroulement</a>
     </nav>
-    <a class="btn btn-sm btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a class="btn btn-sm btn-cta" href="#contact">Devis gratuit</a>
   </div>
 </header>
 
@@ -227,10 +241,10 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
     <h1>Des sites qui donnent envie de pousser la porte.</h1>
     <p class="chapo">Nous concevons le site internet de votre établissement, pensé d'abord pour le téléphone de vos clients. Partout en France, entièrement à distance.</p>
     <div class="actions" id="cta-haut">
-      <a class="btn btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demander un devis gratuit</a>
+      <a class="btn btn-cta" href="#contact">Demander un devis gratuit</a>
       <a class="btn btn-ligne" href="#realisation">Découvrir une réalisation</a>
     </div>
-    <p class="precision">Devis gratuit sous 24 h via WhatsApp, sans engagement.</p>
+    <p class="precision">Réponse par e-mail sous 24 h, sans engagement.</p>
     <ul class="metiers-ligne" aria-label="Établissements accompagnés">
       <li>Restaurants</li><li>Lounges</li><li>Chichas</li><li>Barbiers</li><li>Instituts de beauté</li>
     </ul>
@@ -288,13 +302,13 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
     <h2 class="titre">Ce que vous n'aurez jamais à faire.</h2>
     <ul>
       <li><s>Deviner le prix</s><p>Est-ce coûteux ? Le tarif dépend de votre établissement et de vos besoins : une page présentant votre carte n'a pas le même coût qu'un site de plusieurs pages. Vous recevez un devis précis sous 24 h, gratuitement et sans engagement.</p></li>
-      <li><s>Apprendre à créer un site</s><p>Aucun logiciel, aucun compte à créer. Transmettez-nous vos photos et votre carte par WhatsApp, une simple photo du menu papier suffit : nous nous occupons du reste.</p></li>
+      <li><s>Apprendre à créer un site</s><p>Aucun logiciel, aucun compte à créer. Transmettez-nous vos photos et votre carte par e-mail, une simple photo du menu papier suffit : nous nous occupons du reste.</p></li>
       <li><s>Modifier le site vous-même</s><p>Un prix change ? Un message suffit, par exemple « le menu du midi passe à 15 € », et nous effectuons la modification. Les conditions de mise à jour figurent clairement dans le devis.</p></li>
-      <li><s>Vous déplacer</s><p>Tout se fait par WhatsApp et par téléphone, où que vous soyez en France : à Lyon, à Lille, à Marseille ou ailleurs.</p></li>
+      <li><s>Vous déplacer</s><p>Tout se fait par e-mail et par téléphone, où que vous soyez en France : à Lyon, à Lille, à Marseille ou ailleurs.</p></li>
     </ul>
     <div class="relance">
       <p>Une autre question ? Posez-la-nous directement.</p>
-      <a class="btn btn-sm btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
+      <a class="btn btn-sm btn-cta" href="#contact">Nous écrire</a>
     </div>
   </div>
 </section>
@@ -303,7 +317,7 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
   <div class="wrap">
     <h2 class="titre">Comment se déroule un projet.</h2>
     <ol class="etapes">
-      <li><h3>Premier échange</h3><p>Présentez-nous votre établissement sur WhatsApp : son nom, sa ville, son site actuel le cas échéant. Vous recevez un devis sous 24 h.</p></li>
+      <li><h3>Premier échange</h3><p>Présentez-nous votre établissement grâce au formulaire. Vous recevez un devis par e-mail sous 24 h.</p></li>
       <li><h3>Vos contenus</h3><p>Photos, carte ou grille tarifaire, logo si vous en avez un. Nous vous indiquons précisément ce qui manque.</p></li>
       <li><h3>Validation</h3><p>Vous découvrez le site sur votre téléphone grâce à un lien privé et demandez les ajustements souhaités.</p></li>
       <li><h3>Mise en ligne</h3><p>Le site est publié à votre adresse, prêt à figurer sur Google, Instagram et vos supports imprimés.</p></li>
@@ -338,23 +352,44 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
 </section>
 
 <section class="contact nuit" id="contact">
-  <div class="wrap">
-    <span class="signe" aria-hidden="true">DD</span>
-    <h2 class="titre">Parlons de votre établissement.</h2>
-    <p class="chapo">Un simple message suffit. Devis gratuit sous 24 h, sans engagement.</p>
-    <fieldset>
-      <legend>Votre activité</legend>
-      <div class="choix" id="choix">
-        <label><input type="radio" name="type" value="un restaurant"><span>Restaurant</span></label>
-        <label><input type="radio" name="type" value="un lounge"><span>Lounge</span></label>
-        <label><input type="radio" name="type" value="une chicha"><span>Chicha</span></label>
-        <label><input type="radio" name="type" value="un salon de barbier"><span>Barbier</span></label>
-        <label><input type="radio" name="type" value="un institut de beauté"><span>Institut de beauté</span></label>
-        <label><input type="radio" name="type" value="un commerce"><span>Autre</span></label>
+  <div class="wrap contact-grille">
+    <div>
+      <span class="signe" aria-hidden="true">DD</span>
+      <h2 class="titre">Parlons de votre établissement.</h2>
+      <p class="chapo">Quelques informations suffisent. Nous revenons vers vous par e-mail avec une proposition adaptée.</p>
+      <ul class="assurances">
+        <li>Devis gratuit sous 24 h<span>Un prix précis, établi selon vos besoins.</span></li>
+        <li>Sans engagement<span>Vous décidez ensuite, en toute liberté.</span></li>
+        <li>Partout en France<span>Tout se fait à distance.</span></li>
+      </ul>
+    </div>
+
+    <form class="form" id="form-devis" action="https://api.web3forms.com/submit" method="POST">
+      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="champs">
+        <div class="champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="champ"><label for="f-etab">Nom de l'établissement</label><input id="f-etab" name="etablissement" autocomplete="organization" required></div>
+        <fieldset class="large">
+          <legend>Type d'établissement</legend>
+          <div class="choix">
+            <label><input type="radio" name="activite" value="Restaurant" required><span>Restaurant</span></label>
+            <label><input type="radio" name="activite" value="Lounge"><span>Lounge</span></label>
+            <label><input type="radio" name="activite" value="Chicha"><span>Chicha</span></label>
+            <label><input type="radio" name="activite" value="Barbier"><span>Barbier</span></label>
+            <label><input type="radio" name="activite" value="Institut de beauté"><span>Institut de beauté</span></label>
+            <label><input type="radio" name="activite" value="Autre"><span>Autre</span></label>
+          </div>
+        </fieldset>
+        <div class="champ"><label for="f-ville">Ville</label><input id="f-ville" name="ville" autocomplete="address-level2" required></div>
+        <div class="champ"><label for="f-email">Adresse e-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="champ"><label for="f-tel">Téléphone <i>(facultatif)</i></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="f-lien">Site actuel ou Instagram <i>(facultatif)</i></label><input id="f-lien" name="lien_actuel" placeholder="@votre_etablissement"></div>
+        <div class="champ large"><label for="f-msg">Votre projet <i>(facultatif)</i></label><textarea id="f-msg" name="message" placeholder="Ce que vous attendez de votre site, vos délais, vos questions…"></textarea></div>
       </div>
-    </fieldset>
-    <a class="btn btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
-    <p class="apercu-msg" aria-live="polite">Message pré-rempli : <q id="msg-texte">Bonjour, je souhaiterais recevoir un devis pour le site de mon établissement.</q></p>
+      <button class="btn btn-cta" type="submit" id="f-envoyer">Envoyer ma demande</button>
+      <p class="mention">Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni utilisées à d'autres fins.</p>
+      <p class="statut" id="f-statut" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -371,36 +406,52 @@ footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24
         <a href="#metiers">Votre activité</a>
         <a href="#etapes">Déroulement</a>
         <a href="#faq">Questions fréquentes</a>
-        <a href="#contact" data-wa>Contact WhatsApp</a>
+        <a href="#contact">Demander un devis</a>
       </nav>
     </div>
     <div class="bas"><span>© 2026 DD Studio</span><span>Devis gratuit sous 24 h</span></div>
   </div>
 </footer>
 
-<a class="btn btn-wa wa-fixe cache" data-wa href="#contact" id="wa-fixe"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demander un devis gratuit</a>
+<a class="btn btn-cta cta-fixe cache" href="#contact" id="cta-fixe">Demander un devis gratuit</a>
 
 <script>
-/* Numéro WhatsApp au format international, sans + ni espaces (ex : 33612345678) */
-var WHATSAPP = "33XXXXXXXXX";
+/* Clé Web3Forms : créez-la gratuitement sur https://web3forms.com avec l'adresse e-mail
+   qui doit recevoir les demandes, puis collez-la ici. */
+var CLE_WEB3FORMS = "VOTRE_CLE_WEB3FORMS";
 
-var liens = document.querySelectorAll('[data-wa]');
-var texte = document.getElementById('msg-texte');
-function message(type){
-  return type ? 'Bonjour, je gère ' + type + ' et je souhaiterais recevoir un devis pour mon site.'
-              : 'Bonjour, je souhaiterais recevoir un devis pour le site de mon établissement.';
-}
-function majLiens(type){
-  var m = message(type);
-  texte.textContent = m;
-  if (WHATSAPP.indexOf('X') !== -1) return; /* numéro pas encore renseigné : les boutons mènent au bloc contact */
-  liens.forEach(function(a){
-    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(m);
-    a.target = '_blank'; a.rel = 'noopener';
-  });
-}
-document.getElementById('choix').addEventListener('change', function(e){ majLiens(e.target.value); });
-majLiens('');
+var form = document.getElementById('form-devis');
+var statut = document.getElementById('f-statut');
+var bouton = document.getElementById('f-envoyer');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  statut.className = 'statut'; statut.textContent = '';
+  if (CLE_WEB3FORMS.indexOf('VOTRE_') === 0) {
+    statut.className = 'statut erreur';
+    statut.textContent = 'Le formulaire n\u2019est pas encore relié à une adresse e-mail (clé Web3Forms manquante).';
+    return;
+  }
+  var d = Object.fromEntries(new FormData(form));
+  if (d.botcheck) return;
+  d.access_key = CLE_WEB3FORMS;
+  d.subject = 'Demande de devis : ' + d.etablissement + ' (' + d.activite + ', ' + d.ville + ')';
+  d.from_name = 'Site DD Studio';
+  d.replyto = d.email;
+  bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+  fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(d)})
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      if (!r.success) throw new Error(r.message);
+      form.reset();
+      statut.className = 'statut ok';
+      statut.textContent = 'Merci, votre demande a bien été envoyée. Nous vous répondons par e-mail sous 24\u00a0h.';
+    })
+    .catch(function(){
+      statut.className = 'statut erreur';
+      statut.textContent = 'L\u2019envoi n\u2019a pas abouti. Veuillez réessayer dans un instant.';
+    })
+    .finally(function(){ bouton.disabled = false; bouton.textContent = 'Envoyer ma demande'; });
+});
 
 /* Adapter l'aperçu du téléphone à sa taille */
 var ecran = document.getElementById('ecran');
@@ -411,9 +462,9 @@ function ajuste(){
 }
 addEventListener('resize', ajuste); ajuste();
 
-/* Bouton fixe : caché quand un autre bouton WhatsApp est déjà à l'écran */
+/* Bouton fixe : caché quand un autre bouton de devis est déjà à l'écran */
 if ('IntersectionObserver' in window) {
-  var fixe = document.getElementById('wa-fixe'), visibles = new Set();
+  var fixe = document.getElementById('cta-fixe'), visibles = new Set();
   var obs = new IntersectionObserver(function(entrees){
     entrees.forEach(function(en){ en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target); });
     fixe.classList.toggle('cache', visibles.size > 0);
@@ -421,7 +472,7 @@ if ('IntersectionObserver' in window) {
   obs.observe(document.getElementById('cta-haut'));
   obs.observe(document.getElementById('contact'));
 } else {
-  document.getElementById('wa-fixe').classList.remove('cache');
+  document.getElementById('cta-fixe').classList.remove('cache');
 }
 </script>
 </body>
