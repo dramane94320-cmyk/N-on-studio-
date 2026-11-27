@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DD Studio · Sites internet pour restaurants, lounges, chichas, barbiers et instituts</title>
-<meta name="description" content="DD Studio crée le site de votre restaurant, lounge, chicha, barbier ou institut : votre carte, vos photos, vos horaires et un bouton d'appel, rapide sur téléphone. À distance, partout en France. Devis gratuit sous 24 h sur WhatsApp.">
+<meta name="description" content="DD Studio conçoit le site internet de votre restaurant, lounge, chicha, salon de barbier ou institut de beauté : carte, photos, horaires et contact en un geste, pensé pour le téléphone. Partout en France, à distance. Devis gratuit sous 24 h.">
 <meta name="theme-color" content="#0f0e11">
 <!-- Quand le site aura son adresse définitive, mettez-la dans og:image (adresse complète, ex. https://votre-domaine.fr/og-image.png) et ajoutez og:url -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="DD Studio">
 <meta property="og:title" content="DD Studio · Des sites qui donnent envie de pousser la porte">
-<meta property="og:description" content="Sites internet pour restaurants, lounges, chichas, barbiers et instituts, partout en France. Devis gratuit sous 24 h sur WhatsApp.">
+<meta property="og:description" content="Sites internet pour restaurants, lounges, chichas, barbiers et instituts de beauté, partout en France. Devis gratuit sous 24 h.">
 <meta property="og:image" content="og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,11 +24,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&family=Tilt+Neon&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"DD Studio","description":"Création de sites internet pour restaurants, lounges, chichas, barbiers et instituts de beauté.","areaServed":{"@type":"Country","name":"France"},"knowsLanguage":"fr"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DD Studio","description":"Conception de sites internet pour restaurants, lounges, chichas, salons de barbier et instituts de beauté.","areaServed":{"@type":"Country","name":"France"},"knowsLanguage":"fr"}
 </script>
 <style>
 :root{
-  --nuit:#0f0e11;--creme:#f3ede3;--creme2:#e9e1d4;
+  --nuit:#0f0e11;--nuit2:#151318;--creme:#f3ede3;--creme2:#e9e1d4;
   --encre:#16141a;--texte:#3a353f;--doux:#655e6b;--trait:#d9d0c1;
   --clair:#f3ede3;--clair-doux:#aca4ae;--clair-trait:rgba(243,237,227,.14);
   --accent:#b8325f;
@@ -49,12 +49,13 @@ p{max-width:60ch}
 .saut:focus{top:12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .nuit :focus-visible{outline-color:var(--tube)}
+[id]{scroll-margin-top:72px}
 
 .nuit{background:var(--nuit);color:var(--clair)}
 section{padding:clamp(72px,11vw,136px) 0}
 .titre{font:400 clamp(2.5rem,7.4vw,5rem)/1 var(--serif);letter-spacing:-.01em;color:var(--encre);max-width:16ch}
 .nuit .titre{color:var(--clair)}
-.chapo{margin-top:20px;font-size:1.12rem;color:var(--doux);max-width:48ch}
+.chapo{margin-top:20px;font-size:1.12rem;color:var(--doux);max-width:50ch}
 .nuit .chapo{color:var(--clair-doux)}
 
 /* Boutons */
@@ -85,7 +86,7 @@ section{padding:clamp(72px,11vw,136px) 0}
 @media (min-width:860px){.nav{display:flex}.top .btn{margin-left:6px}}
 
 /* Accueil */
-.hero{padding:0 0 clamp(64px,9vw,120px);text-align:center}
+.hero{padding:0 0 clamp(72px,10vw,128px);text-align:center}
 .accroche{position:relative;display:inline-block;font-size:clamp(3.4rem,13vw,6rem);margin:0 auto clamp(36px,5vw,56px);padding-top:clamp(56px,9vw,96px)}
 /* les deux câbles qui tiennent l'enseigne */
 .accroche::before,.accroche::after{content:"";position:absolute;top:0;width:1px;height:clamp(56px,9vw,96px);background:rgba(243,237,227,.28)}
@@ -97,40 +98,36 @@ section{padding:clamp(72px,11vw,136px) 0}
 .hero .chapo{margin:24px auto 0;font-size:clamp(1.05rem,2.4vw,1.2rem)}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
 .precision{margin:16px auto 0;font-size:.92rem;color:var(--clair-doux)}
+.metiers-ligne{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:clamp(56px,8vw,88px) auto 0;padding-top:28px;border-top:1px solid var(--clair-trait);max-width:860px;font:400 clamp(1.25rem,3vw,1.6rem)/1.3 var(--serif);color:var(--clair-doux)}
+.metiers-ligne li+li::before{content:"·";margin:0 .6em;color:rgba(243,237,227,.3)}
 
-/* Le Saphir au centre, avec les notes autour */
-.demo{display:grid;gap:36px;margin-top:clamp(64px,9vw,104px);text-align:left;scroll-margin-top:90px}
-.tel-bloc{order:-1;justify-self:center;width:100%;max-width:272px}
+/* Réalisation : le Saphir */
+.cas{background:var(--nuit2);border-top:1px solid var(--clair-trait)}
+.cas-grille{display:grid;gap:48px;margin-top:clamp(40px,6vw,64px)}
+.tel-bloc{justify-self:center;width:100%;max-width:272px}
 .tel{width:100%;aspect-ratio:9/19;border-radius:46px;padding:11px;background:#232027;box-shadow:0 0 0 1px #35313b,0 40px 90px rgba(0,0,0,.6)}
 .tel-ecran{width:100%;height:100%;border-radius:35px;overflow:hidden;background:#0a0f1d;position:relative}
 .tel-ecran iframe{position:absolute;top:0;left:0;width:375px;height:794px;border:0;transform-origin:0 0}
-.tel-bloc p{margin-top:18px;text-align:center;font-size:.9rem;color:var(--clair-doux);max-width:none}
-.notes{list-style:none;display:grid}
-.notes li{padding:16px 0;border-top:1px solid var(--clair-trait)}
-.notes strong{display:block;font:400 1.65rem/1.15 var(--serif);color:var(--clair);margin-bottom:4px}
-.notes p{color:var(--clair-doux);font-size:.97rem;max-width:32ch}
-.saphir-pied{text-align:center;margin-top:28px}
-.saphir-pied p{margin:0 auto 18px;color:var(--clair-doux);max-width:46ch}
+.tel-bloc p{margin-top:16px;text-align:center;font-size:.9rem;color:var(--clair-doux);max-width:none}
+.paires{list-style:none;border-top:1px solid var(--clair-trait)}
+.paire{display:grid;gap:14px;padding:28px 0;border-bottom:1px solid var(--clair-trait)}
+.paire small{display:block;font-size:.85rem;color:var(--clair-doux);margin-bottom:6px}
+.paire .demande p{font:400 clamp(1.7rem,4.4vw,2.3rem)/1.1 var(--serif);color:var(--clair)}
+.paire .reponse p{color:var(--clair);opacity:.86}
+.cas-pied{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
+.cas-pied p{color:var(--clair-doux);font-size:.96rem;max-width:44ch}
 @media (min-width:960px){
-  .demo{grid-template-columns:1fr 300px 1fr;gap:56px;align-items:center}
-  .tel-bloc{order:0;max-width:300px}
-  .notes{gap:72px}
-  .notes li{border:0;padding:0;position:relative}
-  .notes-g{text-align:right}
-  .notes-g li p{margin-left:auto}
-  .notes-g li::after,.notes-d li::before{content:"";position:absolute;top:.85rem;width:40px;height:1px;background:rgba(243,237,227,.4)}
-  .notes-g li::after{right:-56px}
-  .notes-d li::before{left:-56px}
-  .saphir-pied{margin-top:48px}
+  .cas-grille{grid-template-columns:300px 1fr;gap:88px;align-items:start}
+  .tel-bloc{max-width:300px;position:sticky;top:96px}
+  .paire{grid-template-columns:1fr 1fr;gap:40px;padding:34px 0}
 }
-@media (max-width:959px){.notes-d li:last-child{border-bottom:1px solid var(--clair-trait)}}
 
 /* Métiers */
 .metiers{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--trait)}
 .metier{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--trait)}
 .metier h3{font:400 clamp(2.2rem,6.4vw,4.2rem)/1 var(--serif);color:var(--encre);letter-spacing:-.01em}
 .metier p{color:var(--doux)}
-@media (min-width:860px){.metier{grid-template-columns:1fr 40ch;align-items:center;gap:40px;padding:26px 0}}
+@media (min-width:860px){.metier{grid-template-columns:1fr 42ch;align-items:center;gap:40px;padding:26px 0}}
 
 /* Ce que vous n'aurez pas à faire */
 .jamais{background:var(--creme2)}
@@ -155,7 +152,7 @@ section{padding:clamp(72px,11vw,136px) 0}
 }
 .delai{margin-top:36px;color:var(--clair-doux);font-size:.95rem}
 
-/* Dans chaque site + FAQ */
+/* Inclus + FAQ */
 .deux{display:grid;gap:clamp(56px,8vw,72px)}
 @media (min-width:960px){.deux{grid-template-columns:1fr 1fr;gap:80px}}
 .deux h2{font:400 clamp(2.1rem,5vw,3.2rem)/1.04 var(--serif);color:var(--encre);margin-bottom:24px}
@@ -188,9 +185,14 @@ section{padding:clamp(72px,11vw,136px) 0}
 .apercu-msg{margin:18px auto 0;font-size:.92rem;color:var(--clair-doux)}
 .apercu-msg q{color:var(--clair);quotes:"«\00a0" "\00a0»"}
 
-footer{background:var(--nuit);color:var(--clair-doux);border-top:1px solid var(--clair-trait);padding:30px 0 120px;font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-@media (min-width:760px){footer{padding-bottom:30px}}
+footer{background:var(--nuit);color:var(--clair-doux);border-top:1px solid var(--clair-trait);padding:44px 0 120px;font-size:.92rem}
+footer .wrap{display:grid;gap:28px}
+footer .marque{margin-bottom:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--clair)}
+footer .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid var(--clair-trait);font-size:.86rem}
+@media (min-width:760px){footer{padding-bottom:36px}footer .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}}
 
 /* Bouton WhatsApp fixe, sur téléphone seulement */
 .wa-fixe{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
@@ -209,9 +211,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <a class="marque" href="#" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#saphir">Le Saphir</a>
-      <a href="#metiers">Votre commerce</a>
-      <a href="#etapes">Comment ça se passe</a>
+      <a href="#realisation">Réalisation</a>
+      <a href="#metiers">Votre activité</a>
+      <a href="#etapes">Déroulement</a>
     </nav>
     <a class="btn btn-sm btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
   </div>
@@ -223,43 +225,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <div class="accroche" role="img" aria-label="Enseigne DD Studio"><span class="signe">DD</span></div>
     <h1>Des sites qui donnent envie de pousser la porte.</h1>
-    <p class="chapo">Pour les restaurants, lounges, chichas, barbiers et instituts de beauté. Partout en France, tout se fait à distance.</p>
+    <p class="chapo">Nous concevons le site internet de votre établissement, pensé d'abord pour le téléphone de vos clients. Partout en France, entièrement à distance.</p>
     <div class="actions" id="cta-haut">
       <a class="btn btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demander un devis gratuit</a>
-      <a class="btn btn-ligne" href="#saphir">Voir un site livré</a>
+      <a class="btn btn-ligne" href="#realisation">Découvrir une réalisation</a>
     </div>
-    <p class="precision">Devis gratuit sous 24 h, sur WhatsApp. Sans engagement.</p>
+    <p class="precision">Devis gratuit sous 24 h via WhatsApp, sans engagement.</p>
+    <ul class="metiers-ligne" aria-label="Établissements accompagnés">
+      <li>Restaurants</li><li>Lounges</li><li>Chichas</li><li>Barbiers</li><li>Instituts de beauté</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="demo" id="saphir">
-      <ul class="notes notes-g">
-        <li><strong>Toute la carte</strong><p>49 plats et boissons, avec photos et prix, lisibles d'une main.</p></li>
-        <li><strong>Les soirées</strong><p>Formules et soirées de la semaine, mises en avant.</p></li>
-      </ul>
+<section class="cas nuit" id="realisation">
+  <div class="wrap">
+    <h2 class="titre">Le Saphir, Paris 13.</h2>
+    <p class="chapo">Restaurant et lounge chicha. Voici ce que l'établissement attendait de son site, et la réponse que nous y avons apportée.</p>
+    <div class="cas-grille">
       <div class="tel-bloc">
         <div class="tel"><div class="tel-ecran" id="ecran"><iframe src="https://le-saphir-nvnp.vercel.app/" title="Le site du Saphir, en direct" loading="lazy" tabindex="-1"></iframe></div></div>
-        <p>Le Saphir, lounge chicha, Paris 13.<br>Le vrai site, en direct : faites défiler.</p>
+        <p>Le site en ligne, en direct : faites défiler.</p>
       </div>
-      <ul class="notes notes-d">
-        <li><strong>« Ce soir au Saphir »</strong><p>Un bloc qui change tout seul selon le jour.</p></li>
-        <li><strong>Un geste suffit</strong><p>Appeler, ouvrir Instagram ou lancer l'itinéraire.</p></li>
-      </ul>
-    </div>
-    <div class="saphir-pied">
-      <p>C'est le premier site livré par DD Studio. Ouvrez-le sur votre téléphone : c'est exactement ce que voient leurs clients.</p>
-      <a class="btn btn-ligne btn-sm" href="https://le-saphir-nvnp.vercel.app/" target="_blank" rel="noopener">Ouvrir le site du Saphir<span class="sr"> (nouvel onglet)</span></a>
+      <div>
+        <ol class="paires">
+          <li class="paire">
+            <div class="demande"><small>La demande</small><p>Donner envie de venir le soir.</p></div>
+            <div class="reponse"><small>Notre réponse</small><p>Les formules et les soirées de la semaine sont mises en avant, et un encart « Ce soir au Saphir » se met à jour automatiquement selon le jour.</p></div>
+          </li>
+          <li class="paire">
+            <div class="demande"><small>La demande</small><p>Avoir toute la carte sous les yeux.</p></div>
+            <div class="reponse"><small>Notre réponse</small><p>Les 49 plats et boissons, avec photos et prix, consultables d'une main, sans document à télécharger.</p></div>
+          </li>
+          <li class="paire">
+            <div class="demande"><small>Ce que nous avons ajouté</small><p>Être joignable en un geste.</p></div>
+            <div class="reponse"><small>Sur le site</small><p>Appeler l'établissement, ouvrir son Instagram ou lancer l'itinéraire : chaque action est à portée de pouce.</p></div>
+          </li>
+        </ol>
+        <div class="cas-pied">
+          <a class="btn btn-ligne btn-sm" href="https://le-saphir-nvnp.vercel.app/" target="_blank" rel="noopener">Ouvrir le site du Saphir<span class="sr"> (nouvel onglet)</span></a>
+          <p>Consultez-le sur votre téléphone : c'est exactement ce que voient ses clients.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="metiers">
   <div class="wrap">
-    <h2 class="titre">Fait pour votre commerce, pas pour tout le monde.</h2>
-    <p class="chapo">Quelqu'un qui cherche une chicha ne regarde pas la même chose que quelqu'un qui cherche un soin. Le site montre d'abord ce qui fait venir chez vous.</p>
+    <h2 class="titre">Conçu pour votre activité.</h2>
+    <p class="chapo">Une personne qui cherche une chicha n'attend pas la même chose qu'une personne qui réserve un soin. Chaque site met d'abord en avant ce qui fait venir chez vous.</p>
     <div class="metiers">
-      <div class="metier"><h3>Restaurants</h3><p>La carte avec photos, les formules du midi, les horaires et un bouton pour réserver par téléphone.</p></div>
-      <div class="metier"><h3>Lounges et chichas</h3><p>L'ambiance en photos, la carte des chichas et des boissons, les soirées et les matchs de la semaine.</p></div>
-      <div class="metier"><h3>Barbiers</h3><p>Les coupes et leurs tarifs, vos réalisations en photos, le lien vers votre prise de rendez-vous.</p></div>
-      <div class="metier"><h3>Instituts</h3><p>Les soins avec leur durée et leur prix, le salon en photos, la prise de rendez-vous.</p></div>
+      <div class="metier"><h3>Restaurants</h3><p>La carte illustrée, les formules du midi, les horaires et la réservation par téléphone en un geste.</p></div>
+      <div class="metier"><h3>Lounges et chichas</h3><p>L'ambiance du lieu en images, la carte des chichas et des boissons, les soirées et les matchs de la semaine.</p></div>
+      <div class="metier"><h3>Barbiers</h3><p>Les prestations et leurs tarifs, vos réalisations en photos, et un accès direct à votre prise de rendez-vous.</p></div>
+      <div class="metier"><h3>Instituts</h3><p>Les soins avec leur durée et leur prix, le salon en images, et la prise de rendez-vous.</p></div>
     </div>
   </div>
 </section>
@@ -268,51 +287,51 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <h2 class="titre">Ce que vous n'aurez jamais à faire.</h2>
     <ul>
-      <li><s>Deviner le prix</s><p>C'est cher ? Ça dépend de votre commerce : une page avec votre carte ne coûte pas la même chose qu'un site de plusieurs pages. Vous recevez un prix précis sous 24 h, gratuitement, et vous décidez ensuite.</p></li>
-      <li><s>Apprendre à faire un site</s><p>Pas de logiciel, pas de compte à créer. Vous m'envoyez vos photos et votre carte sur WhatsApp, même une photo du menu papier, et je fais le reste.</p></li>
-      <li><s>Toucher au site pour changer un prix</s><p>Un message suffit : « le menu midi passe à 15 € ». Je fais la modification. Ce qui est compris dans les mises à jour est écrit dans le devis.</p></li>
-      <li><s>Vous déplacer</s><p>Tout passe par WhatsApp et par téléphone, que vous soyez à Lyon, à Lille ou à Marseille.</p></li>
+      <li><s>Deviner le prix</s><p>Est-ce coûteux ? Le tarif dépend de votre établissement et de vos besoins : une page présentant votre carte n'a pas le même coût qu'un site de plusieurs pages. Vous recevez un devis précis sous 24 h, gratuitement et sans engagement.</p></li>
+      <li><s>Apprendre à créer un site</s><p>Aucun logiciel, aucun compte à créer. Transmettez-nous vos photos et votre carte par WhatsApp, une simple photo du menu papier suffit : nous nous occupons du reste.</p></li>
+      <li><s>Modifier le site vous-même</s><p>Un prix change ? Un message suffit, par exemple « le menu du midi passe à 15 € », et nous effectuons la modification. Les conditions de mise à jour figurent clairement dans le devis.</p></li>
+      <li><s>Vous déplacer</s><p>Tout se fait par WhatsApp et par téléphone, où que vous soyez en France : à Lyon, à Lille, à Marseille ou ailleurs.</p></li>
     </ul>
     <div class="relance">
-      <p>Une autre question ? Posez-la directement.</p>
-      <a class="btn btn-sm btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+      <p>Une autre question ? Posez-la-nous directement.</p>
+      <a class="btn btn-sm btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
     </div>
   </div>
 </section>
 
 <section class="nuit" id="etapes">
   <div class="wrap">
-    <h2 class="titre">Comment ça se passe.</h2>
+    <h2 class="titre">Comment se déroule un projet.</h2>
     <ol class="etapes">
-      <li><h3>Vous m'écrivez</h3><p>Sur WhatsApp : le nom de votre commerce, la ville, si vous avez déjà un site. Devis sous 24 h.</p></li>
-      <li><h3>Vous envoyez vos photos</h3><p>Et votre carte ou vos tarifs, votre logo si vous en avez un. Je vous dis s'il manque quelque chose.</p></li>
-      <li><h3>Vous voyez le site</h3><p>Sur votre téléphone, avec un lien privé. Vous demandez les changements que vous voulez.</p></li>
-      <li><h3>Il passe en ligne</h3><p>À votre adresse, à mettre sur Google, Instagram et vos cartes de visite.</p></li>
+      <li><h3>Premier échange</h3><p>Présentez-nous votre établissement sur WhatsApp : son nom, sa ville, son site actuel le cas échéant. Vous recevez un devis sous 24 h.</p></li>
+      <li><h3>Vos contenus</h3><p>Photos, carte ou grille tarifaire, logo si vous en avez un. Nous vous indiquons précisément ce qui manque.</p></li>
+      <li><h3>Validation</h3><p>Vous découvrez le site sur votre téléphone grâce à un lien privé et demandez les ajustements souhaités.</p></li>
+      <li><h3>Mise en ligne</h3><p>Le site est publié à votre adresse, prêt à figurer sur Google, Instagram et vos supports imprimés.</p></li>
     </ol>
-    <p class="delai">Comptez environ une semaine une fois que j'ai vos photos et votre carte, selon la taille du site.</p>
+    <p class="delai">Comptez environ une semaine à réception de vos contenus, selon l'ampleur du site.</p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap deux">
     <div>
-      <h2>Dans chaque site</h2>
+      <h2>Inclus dans chaque site</h2>
       <ul class="inclus">
         <li><b>Votre carte ou vos prestations</b><span>Avec les prix et les photos.</span></li>
-        <li><b>Horaires, adresse et plan</b><span>Ce que vos clients cherchent en premier.</span></li>
-        <li><b>Appel, WhatsApp, itinéraire</b><span>Un bouton pour chaque, qui marche du premier coup.</span></li>
-        <li><b>Bien lu par Google</b><span>Titres, adresse et horaires renseignés pour qu'on vous trouve près de chez soi.</span></li>
-        <li><b>Une adresse à votre nom</b><span>En .fr ou .com. Je m'occupe du nom de domaine et de l'hébergement.</span></li>
-        <li><b>Des changements par message</b><span>Un prix, un plat, des horaires de fête : vous me l'écrivez, je le fais.</span></li>
+        <li><b>Horaires, adresse et plan</b><span>Les informations que vos clients recherchent en premier.</span></li>
+        <li><b>Appel, WhatsApp, itinéraire</b><span>Un bouton pour chacun, toujours à portée de main.</span></li>
+        <li><b>Une bonne lisibilité pour Google</b><span>Titres, adresse et horaires correctement renseignés pour être trouvé à proximité.</span></li>
+        <li><b>Une adresse à votre nom</b><span>En .fr ou en .com. Nous prenons en charge le nom de domaine et l'hébergement.</span></li>
+        <li><b>Des modifications sur simple message</b><span>Un prix, un plat, des horaires exceptionnels : écrivez-nous, nous nous en chargeons.</span></li>
       </ul>
     </div>
     <div>
-      <h2>Questions pratiques</h2>
+      <h2>Questions fréquentes</h2>
       <div class="faq">
-        <details><summary>J'ai déjà un site ou un nom de domaine.</summary><p>Je peux refaire le site et, en général, garder votre adresse actuelle. Envoyez-moi le lien, je vous dis ce qui est possible.</p></details>
-        <details><summary>Je n'ai pas de belles photos.</summary><p>Des photos prises avec un téléphone récent, en lumière du jour, suffisent souvent. Je vous dis lesquelles refaire et comment les prendre.</p></details>
-        <details><summary>Mes clients pourront réserver ?</summary><p>Oui : par un appel, par WhatsApp, ou par l'outil de réservation que vous utilisez déjà. On choisit ensemble ce qui est le plus simple pour vous.</p></details>
-        <details><summary>Je serai premier sur Google ?</summary><p>Personne ne peut honnêtement le promettre. Le site est construit pour que Google le comprenne bien, et je vous aide à relier votre fiche Google à votre site. C'est ce qui compte le plus pour un commerce de quartier.</p></details>
+        <details><summary>J'ai déjà un site ou un nom de domaine.</summary><p>Nous pouvons refaire votre site et, dans la plupart des cas, conserver votre adresse actuelle. Envoyez-nous le lien : nous vous indiquerons ce qui est possible.</p></details>
+        <details><summary>Je n'ai pas de photos professionnelles.</summary><p>Des photos prises avec un téléphone récent, à la lumière du jour, suffisent souvent. Nous vous indiquons lesquelles refaire et comment les prendre.</p></details>
+        <details><summary>Mes clients pourront-ils réserver ?</summary><p>Oui : par téléphone, par WhatsApp ou via l'outil de réservation que vous utilisez déjà. Nous choisissons ensemble la solution la plus simple pour vous.</p></details>
+        <details><summary>Serai-je en première position sur Google ?</summary><p>Personne ne peut honnêtement le garantir. Le site est construit pour que Google le comprenne bien, et nous vous aidons à le relier à votre fiche Google, ce qui compte le plus pour un commerce de proximité.</p></details>
       </div>
     </div>
   </div>
@@ -321,28 +340,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="contact nuit" id="contact">
   <div class="wrap">
     <span class="signe" aria-hidden="true">DD</span>
-    <h2 class="titre">Parlez-moi de votre commerce.</h2>
-    <p class="chapo">Un message suffit. Devis gratuit sous 24 h, sans engagement.</p>
+    <h2 class="titre">Parlons de votre établissement.</h2>
+    <p class="chapo">Un simple message suffit. Devis gratuit sous 24 h, sans engagement.</p>
     <fieldset>
-      <legend>Vous avez…</legend>
+      <legend>Votre activité</legend>
       <div class="choix" id="choix">
-        <label><input type="radio" name="type" value="un restaurant"><span>Un restaurant</span></label>
-        <label><input type="radio" name="type" value="un lounge ou une chicha"><span>Un lounge ou une chicha</span></label>
-        <label><input type="radio" name="type" value="un salon de barbier"><span>Un barbier</span></label>
-        <label><input type="radio" name="type" value="un institut de beauté"><span>Un institut</span></label>
+        <label><input type="radio" name="type" value="un restaurant"><span>Restaurant</span></label>
+        <label><input type="radio" name="type" value="un lounge"><span>Lounge</span></label>
+        <label><input type="radio" name="type" value="une chicha"><span>Chicha</span></label>
+        <label><input type="radio" name="type" value="un salon de barbier"><span>Barbier</span></label>
+        <label><input type="radio" name="type" value="un institut de beauté"><span>Institut de beauté</span></label>
         <label><input type="radio" name="type" value="un commerce"><span>Autre</span></label>
       </div>
     </fieldset>
-    <a class="btn btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
-    <p class="apercu-msg" aria-live="polite">Message envoyé : <q id="msg-texte">Bonjour, je voudrais un devis pour le site de mon commerce.</q></p>
+    <a class="btn btn-wa" data-wa href="#contact"><svg aria-hidden="true"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
+    <p class="apercu-msg" aria-live="polite">Message pré-rempli : <q id="msg-texte">Bonjour, je souhaiterais recevoir un devis pour le site de mon établissement.</q></p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>DD Studio · Sites internet pour commerces, partout en France</span>
-    <span>© 2026</span>
+    <div class="haut">
+      <div>
+        <a class="marque" href="#" aria-label="DD Studio, retour en haut"><span class="signe" aria-hidden="true">DD</span><span aria-hidden="true">Studio</span></a>
+        <p>Sites internet pour restaurants, lounges, chichas, barbiers et instituts de beauté, partout en France.</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <a href="#realisation">Réalisation</a>
+        <a href="#metiers">Votre activité</a>
+        <a href="#etapes">Déroulement</a>
+        <a href="#faq">Questions fréquentes</a>
+        <a href="#contact" data-wa>Contact WhatsApp</a>
+      </nav>
+    </div>
+    <div class="bas"><span>© 2026 DD Studio</span><span>Devis gratuit sous 24 h</span></div>
   </div>
 </footer>
 
@@ -355,8 +387,8 @@ var WHATSAPP = "33XXXXXXXXX";
 var liens = document.querySelectorAll('[data-wa]');
 var texte = document.getElementById('msg-texte');
 function message(type){
-  return type ? 'Bonjour, j’ai ' + type + ' et je voudrais un devis pour mon site.'
-              : 'Bonjour, je voudrais un devis pour le site de mon commerce.';
+  return type ? 'Bonjour, je gère ' + type + ' et je souhaiterais recevoir un devis pour mon site.'
+              : 'Bonjour, je souhaiterais recevoir un devis pour le site de mon établissement.';
 }
 function majLiens(type){
   var m = message(type);
